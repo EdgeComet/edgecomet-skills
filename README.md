@@ -1,6 +1,6 @@
 # EdgeComet for Claude
 
-SEO and AI search workflows that run on your own EdgeComet data inside Claude. The plugin pairs ten skills with the EdgeComet connector: Claude reads what every search and AI bot received from your site, your crawl audit, Search Console, page changes and alerts, and drafts Edge SEO fixes for a person to review and deploy.
+SEO and AI search workflows that run on your own EdgeComet data inside Claude. The plugin pairs eleven skills with the EdgeComet connector: Claude reads what every search and AI bot received from your site, your crawl audit, Search Console, page changes and alerts, drafts Edge SEO fixes and builds internal linking programs for a person to review and deploy.
 
 EdgeComet serves search engines and AI bots from its cache or a JavaScript render, records every bot request with the page the bot received, and turns that record and Search Console into reports, a site audit, alerts and Edge SEO fixes.
 
@@ -16,7 +16,8 @@ EdgeComet serves search engines and AI bots from its cache or a JavaScript rende
 | `release-check` | Whether a deploy or migration broke SEO, and redirect drafts for dead URLs |
 | `fix-drafts` | Edge SEO drafts for titles, meta tags, canonicals, robots, headings, markup and redirects |
 | `keyword-opportunities` | Striking-distance queries and cannibalization from Search Console, plus optional paid keyword data |
-| `structured-data` | JSON-LD validation from the crawl and JSON-LD drafts for missing markup |
+| `structured-data` | JSON-LD validation from the crawl, and fixes drafted in the site profile, a template per page type or a page patch |
+| `linking-program` | An internal linking program: which pages need links, which pages link to them, and the anchors, held for review |
 | `site-report` | A plain-language status report for a client or manager |
 
 ## Prerequisites
@@ -43,12 +44,14 @@ Claude Code also loads the connectors you added in claude.ai. If you already con
 
 - Every tool call goes to the EdgeComet server at `https://cloud.edgecomet.com/mcp` over your own OAuth connection, and reads or writes only the websites your account can access.
 - Keyword, SERP and backlink tools are priced: EdgeComet proxies them to DataForSEO. Claude tells you the price and waits for your yes before each one.
-- Nothing goes live from Claude. Edge SEO drafts, tasks and redirect maps wait in the dashboard until a person deploys them.
+- A linking program compute reads the content of the program's pages. The first compute call returns a cost estimate; Claude shows it and waits for your yes before starting the compute.
+- A structured data AI run drafts JSON-LD templates for the site's page types. The first run call returns the page types it drafts and the budget it stops at; Claude shows them and waits for your yes before starting the run.
+- Nothing goes live from Claude. Edge SEO drafts, structured data templates and site profiles, tasks, redirect maps and computed linking programs wait in the dashboard until a person deploys them.
 - The skills themselves are instructions for Claude. They send nothing on their own.
 
 ## Roles
 
-The read-only role runs the reports, queries, page maps and previews. Edge SEO drafts, redirect maps, `read_page` and the paid tools need the manager role on the website. The shared sample site that every account sees is read-only, and it does not run live renders.
+The read-only role runs the reports, queries, page maps, previews, linking program reads and structured data reads. Edge SEO drafts, redirect maps, `read_page`, linking program changes and computes, structured data edits (dry runs aside), AI runs and discards, and the paid tools need the manager role on the website. The shared sample site that every account sees is read-only, and it does not run live renders.
 
 ## Development
 

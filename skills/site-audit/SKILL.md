@@ -1,6 +1,6 @@
 ---
 name: site-audit
-description: "Technical SEO audit of a website from its EdgeComet crawl: indexability, status codes, redirects, canonicals, internal links and on-page tags, ranked by the Search Console clicks at stake. Use when the user asks for an SEO audit, a site health check or what is broken on the site. For what bots receive on a page use rendering-check; for schema use structured-data; for a traffic loss use traffic-drop."
+description: "Technical SEO audit of a website from its EdgeComet crawl: indexability, status codes, redirects, canonicals, internal links and on-page tags, ranked by the Search Console clicks at stake. Use when the user asks for an SEO audit, a site health check or what is broken on the site. For what bots receive on a page use rendering-check; for schema use structured-data; for a traffic loss use traffic-drop; to plan which pages to link use linking-program."
 license: MIT
 compatibility: Requires the EdgeComet connector (https://cloud.edgecomet.com/mcp) and an EdgeComet account.
 metadata:

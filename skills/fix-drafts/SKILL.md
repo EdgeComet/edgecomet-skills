@@ -54,6 +54,7 @@ Edge SEO changes go live at the edge when a person deploys them in the dashboard
 - Head tags (title, `meta[name="description"]`, `meta[name="robots"]`, `link[rel="canonical"]`): `action: "modify"` and no `target`. The engine edits the tag when present and creates it when missing.
 - Any other element needs a `target` (`text`, `attr:<name>`, `html` or `outer_html`). With a target, a selector that matches nothing changes nothing.
 - To add an element (a missing H1, a block of markup), use `action: "insert"` with `position` and `html`.
+- JSON-LD is not an insert when the site has structured data on: it takes a `json_ld` row, a template or the site profile. Use the structured-data skill.
 - Hreflang and other link sets: `action: "entries"` on `link[rel="alternate"][hreflang]`.
 - Values can use engine variables such as `{title}`, `{h1}` and `{url_path}`. Any other text in braces is read as a variable and comes out empty: write a literal brace as `{{` or `}}`.
 

@@ -23,6 +23,8 @@
     "crawl_indexation.reconciliation",
     "crawl_indexation.stats",
     "crawl_internal_linking.distribution",
+    "crawl_internal_linking.stats",
+    "crawl_internal_linking.winners",
     "crawl_issues.catalog",
     "crawl_issues.impact_fixability",
     "crawl_on_page_tags.h1_stats",

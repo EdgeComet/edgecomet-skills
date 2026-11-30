@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- New skill `linking-program`: finds the pages that need internal links from the crawl and Search Console, builds a linking program with the connector's linking tools (on a store, one program for products and one for categories), prices and computes it on the user's yes, and reviews the links and anchors before a person deploys them in the dashboard.
+- `structured-data` drafts fixes with the connector's structured data tools: the site profile for Organization and WebSite, a template for every page of a type, an AI run that drafts templates on the user's yes, and JSON-LD page patches for single pages, each previewed with the validator's findings. A raw JSON-LD block stays as the route for sites with structured data off.
+- `tools.json` lists the connector's linking and structured data tools, `site_briefing`, `list_findings`, `dismiss_finding` and `acknowledge_alert`.
+
 ## 1.0.0
 
 - First release: ten skills (`get-started`, `site-audit`, `ai-visibility`, `rendering-check`, `traffic-drop`, `release-check`, `fix-drafts`, `keyword-opportunities`, `structured-data`, `site-report`) and the EdgeComet connector.
