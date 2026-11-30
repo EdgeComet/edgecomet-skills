@@ -38,7 +38,7 @@ EdgeComet serves search engines and AI bots from its cache or a JavaScript rende
 
   Then run `/mcp` and authenticate the `edgecomet` server.
 
-Claude Code also loads the connectors you added in claude.ai. If you already connected EdgeComet there, `/mcp` can list it twice: once from the plugin and once from claude.ai. Keep one of them enabled.
+Claude Code also loads the connectors you added in claude.ai. When the plugin's server and a claude.ai connector both point at EdgeComet, Claude Code connects once. In an interactive session it uses the plugin's server, so authenticate that server in `/mcp` even if the claude.ai connector is connected.
 
 ## What the plugin sends where
 
