@@ -19,7 +19,7 @@ metadata:
 5. Say what you could not check and why.
 6. No scores, grades or percentages the product does not compute.
 7. Rank problems by consequence: Search Console clicks at stake first, then bot fetches affected, then page counts.
-8. Before any keyword, SERP or backlink tool, tell the user the price the tool description states and wait for a yes. Claude also asks before every write and every `read_page`, because they are marked destructive: say so once at the start of a workflow that uses them.
+8. Claude asks before every keyword, SERP and backlink tool, every write and every `read_page`, because they are marked destructive: say so once at the start of a workflow that uses them.
 9. Nothing goes live from Claude. A person reviews and deploys drafts, tasks and redirect maps in the dashboard. Share the links the tools return.
 10. Never recommend: making titles, meta descriptions or H1s longer; FAQPage or HowTo markup; rel=next/prev; robots.txt Disallow together with noindex; changing a 404 to a 410. Do not flag WordPress head links. Google-Extended is not a crawler.
 11. Serving rendered HTML to bots through EdgeComet is a supported setup, not a problem. Edge SEO redirects also reach visitors through the JavaScript snippet: never call them bot-only.
@@ -32,7 +32,7 @@ metadata:
 - A completed crawl. The program reads its pages from the crawl, and Search Console for the position and impression filters.
 - At least one block of links placed on the site. Blocks are set up on the placements setup tab in the dashboard, never through the tools. A program cannot compute without one.
 - The manager role for `linking_edit`, `linking_anchors`, `linking_compute` and `linking_discard` (`role_required` otherwise). `linking_programs`, `linking_lookup`, `query` and a `linking_edit` dry run work for every role.
-- The user's yes before a compute. Unlike the keyword tools, the cost is not in the tool description: the first `linking_compute` call returns an estimate.
+- The user's yes before a compute. The cost is not in the tool description: the first `linking_compute` call returns an estimate.
 
 A linking program has target pages (the pages that receive links) and source pages (the pages the links are placed on, in their blocks). A compute picks the pairs and writes the anchors, then holds the links for review. Nothing goes live until a person clicks Deploy on the program page. `linking_edit`, `linking_anchors`, `linking_compute` and `linking_discard` are writes, so Claude asks before each one: say so once at the start.
 

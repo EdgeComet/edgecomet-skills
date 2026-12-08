@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Keyword, SERP and backlink tools state no price: ground rule 8 no longer tells Claude to quote one, and `keyword-opportunities` drops its paid steps wording. Claude still asks before each call.
+- `tools.json` lists `recache_urls`.
+
 ## 1.1.0
 
 - New skill `linking-program`: finds the pages that need internal links from the crawl and Search Console, builds a linking program with the connector's linking tools (on a store, one program for products and one for categories), prices and computes it on the user's yes, and reviews the links and anchors before a person deploys them in the dashboard.

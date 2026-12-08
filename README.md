@@ -15,7 +15,7 @@ EdgeComet serves search engines and AI bots from its cache or a JavaScript rende
 | `traffic-drop` | Why Google clicks fell, matched against releases, page changes and alerts |
 | `release-check` | Whether a deploy or migration broke SEO, and redirect drafts for dead URLs |
 | `fix-drafts` | Edge SEO drafts for titles, meta tags, canonicals, robots, headings, markup and redirects |
-| `keyword-opportunities` | Striking-distance queries and cannibalization from Search Console, plus optional paid keyword data |
+| `keyword-opportunities` | Striking-distance queries and cannibalization from Search Console, plus optional keyword data from DataForSEO |
 | `structured-data` | JSON-LD validation from the crawl, and fixes drafted in the site profile, a template per page type or a page patch |
 | `linking-program` | An internal linking program: which pages need links, which pages link to them, and the anchors, held for review |
 | `site-report` | A plain-language status report for a client or manager |
@@ -43,7 +43,7 @@ Claude Code also loads the connectors you added in claude.ai. When the plugin's 
 ## What the plugin sends where
 
 - Every tool call goes to the EdgeComet server at `https://cloud.edgecomet.com/mcp` over your own OAuth connection, and reads or writes only the websites your account can access.
-- Keyword, SERP and backlink tools are priced: EdgeComet proxies them to DataForSEO. Claude tells you the price and waits for your yes before each one.
+- Keyword, SERP and backlink tools get their data from DataForSEO through EdgeComet, within a daily allowance per website. Claude asks before each call.
 - A linking program compute reads the content of the program's pages. The first compute call returns a cost estimate; Claude shows it and waits for your yes before starting the compute.
 - A structured data AI run drafts JSON-LD templates for the site's page types. The first run call returns the page types it drafts and the budget it stops at; Claude shows them and waits for your yes before starting the run.
 - Nothing goes live from Claude. Edge SEO drafts, structured data templates and site profiles, tasks, redirect maps and computed linking programs wait in the dashboard until a person deploys them.
@@ -51,7 +51,7 @@ Claude Code also loads the connectors you added in claude.ai. When the plugin's 
 
 ## Roles
 
-The read-only role runs the reports, queries, page maps, previews, linking program reads and structured data reads. Edge SEO drafts, redirect maps, `read_page`, linking program changes and computes, structured data edits (dry runs aside), AI runs and discards, and the paid tools need the manager role on the website. The shared sample site that every account sees is read-only, and it does not run live renders.
+The read-only role runs the reports, queries, page maps, previews, linking program reads and structured data reads. Edge SEO drafts, redirect maps, `read_page`, linking program changes and computes, structured data edits (dry runs aside), AI runs and discards, and the keyword, SERP and backlink tools need the manager role on the website. The shared sample site that every account sees is read-only, and it does not run live renders.
 
 ## Development
 

@@ -1,6 +1,6 @@
 ---
 name: keyword-opportunities
-description: "Find keyword opportunities for a website from its own Search Console queries (striking distance, cannibalization, non-brand growth), then optionally size them with paid keyword, SERP and competitor data after the user confirms the cost. Use when the user asks what to write or optimize next, which keywords to target, or who competes for their topics. For a traffic loss use traffic-drop."
+description: "Find keyword opportunities for a website from its own Search Console queries (striking distance, cannibalization, non-brand growth), then optionally size them with keyword, SERP and competitor data from DataForSEO. Use when the user asks what to write or optimize next, which keywords to target, or who competes for their topics. For a traffic loss use traffic-drop."
 license: MIT
 compatibility: Requires the EdgeComet connector (https://cloud.edgecomet.com/mcp) and an EdgeComet account.
 metadata:
@@ -19,7 +19,7 @@ metadata:
 5. Say what you could not check and why.
 6. No scores, grades or percentages the product does not compute.
 7. Rank problems by consequence: Search Console clicks at stake first, then bot fetches affected, then page counts.
-8. Before any keyword, SERP or backlink tool, tell the user the price the tool description states and wait for a yes. Claude also asks before every write and every `read_page`, because they are marked destructive: say so once at the start of a workflow that uses them.
+8. Claude asks before every keyword, SERP and backlink tool, every write and every `read_page`, because they are marked destructive: say so once at the start of a workflow that uses them.
 9. Nothing goes live from Claude. A person reviews and deploys drafts, tasks and redirect maps in the dashboard. Share the links the tools return.
 10. Never recommend: making titles, meta descriptions or H1s longer; FAQPage or HowTo markup; rel=next/prev; robots.txt Disallow together with noindex; changing a 404 to a 410. Do not flag WordPress head links. Google-Extended is not a crawler.
 11. Serving rendered HTML to bots through EdgeComet is a supported setup, not a problem. Edge SEO redirects also reach visitors through the JavaScript snippet: never call them bot-only.
@@ -30,7 +30,7 @@ metadata:
 ## What it needs
 
 - Search Console connected for the free steps.
-- For the paid steps: the manager role, room in the site's daily budget for third-party data, and the user's yes to the price before each call. Every paid tool states its price in its description. When the budget is spent, a paid tool answers "external data budget reached for this site today": stop the paid steps and say which ones did not run.
+- For the DataForSEO steps: the manager role and room in the site's daily budget for third-party data. When the budget is spent, the tool answers "external data budget reached for this site today": stop those steps and say which ones did not run.
 
 ## Steps (free)
 
@@ -53,7 +53,7 @@ metadata:
    The `fan_out` class marks long questions AI search sends on a user's behalf, and `trash` marks rank-tracker artifacts. Use these classes, never word counts or regexes, to separate them.
 4. Before recommending a page for a query, run `cannibalization_detail` with a `url_pattern` covering the candidate pages: two of the site's pages competing for the same query is a different fix from a weak page.
 
-## Steps (paid, each after the user says yes to its price)
+## Steps (DataForSEO data, optional)
 
 1. `find_competitors` with `mode: "by_keywords"` and up to 20 of the site's top Search Console queries.
 2. `keyword_gap` against one competitor at a time: keywords they rank for and the site does not.
@@ -64,8 +64,8 @@ metadata:
 ## Output
 
 - Opportunities grouped by page: existing pages to optimize (the query, its impressions, position and the page) and missing pages to create (the topic and its evidence).
-- For each, the source of the evidence: the site's own Search Console, or paid third-party data.
-- What was not checked: paid steps the user declined or the daily budget stopped, and Search Console gaps.
+- For each, the source of the evidence: the site's own Search Console, or third-party data from DataForSEO.
+- What was not checked: DataForSEO steps the user declined or the daily budget stopped, and Search Console gaps.
 
 ## Traps
 
@@ -73,5 +73,5 @@ metadata:
 - `liftClicks` is an estimate. Say so when you quote it.
 - `search_keywords.portfolio_by_position` needs branded keywords configured on the site.
 - `gsc_query` totals are a lower bound, because Google withholds rare queries.
-- Paid tools return 25-row samples and default to the United States (`location_code` 2840) and English. Set `location_code` and `language_code` for another market.
+- The DataForSEO tools return 25-row samples and default to the United States (`location_code` 2840) and English. Set `location_code` and `language_code` for another market.
 - Third-party data never replaces the site's own evidence: it sizes an opportunity, it does not prove one.
