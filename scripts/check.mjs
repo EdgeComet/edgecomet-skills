@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Repository checks for the EdgeComet skills plugin. Node built-ins only: the plugin
- * folder is the repository root, and a package.json beside a lockfile there holds every
- * version of the plugin for a reviewer.
+ * Repository checks for the EdgeComet skills plugin. Node built-ins only: a package.json
+ * beside a lockfile holds every version of the plugin for a reviewer. The plugin lives in
+ * plugins/edgecomet because the directory accepts no scripts from an organization that is
+ * not Verified; these scripts stay outside the folder it reads.
  *
  *   node scripts/check.mjs               run every check, exit 1 on any problem
  *   node scripts/check.mjs --references  print references.json (report keys and issue ids)
@@ -12,7 +13,8 @@ import { extname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
-export const SKILLS_DIR = join(ROOT, 'skills');
+export const PLUGIN_DIR = join(ROOT, 'plugins', 'edgecomet');
+export const SKILLS_DIR = join(PLUGIN_DIR, 'skills');
 export const GROUND_RULES_FILE = join(ROOT, 'shared', 'ground-rules.md');
 export const START = '<!-- ground-rules:start -->';
 export const END = '<!-- ground-rules:end -->';
@@ -27,6 +29,8 @@ const MAX_BODY_LINES = 500;
 const LOCKFILES = new Set(['package.json', 'package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb']);
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
 const BINARY_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2', '.ttf', '.otf']);
+// What the directory reads from a plugin folder of an organization that is not Verified.
+const PLUGIN_EXTENSIONS = new Set(['.md', '.json', '.png']);
 
 /** A report key is `<report>.<provider>` in snake case; these suffixes are file names instead. */
 const REPORT_KEY = /^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/;
@@ -242,8 +246,17 @@ function checkFiles(problems) {
     }
 }
 
+function checkPluginFiles(problems) {
+    for (const path of walk(PLUGIN_DIR)) {
+        const where = relative(ROOT, path);
+        if (!PLUGIN_EXTENSIONS.has(extname(path).toLowerCase()) && where.split('/').pop() !== 'LICENSE') {
+            problems.push(`${where}: the directory accepts only Markdown, JSON, PNG and LICENSE files in the plugin folder; keep scripts outside it`);
+        }
+    }
+}
+
 function checkRelease(problems) {
-    const { version } = JSON.parse(read(join(ROOT, '.claude-plugin', 'plugin.json')));
+    const { version } = JSON.parse(read(join(PLUGIN_DIR, '.claude-plugin', 'plugin.json')));
     if (!read(join(ROOT, 'CHANGELOG.md')).includes(`## ${version}`)) problems.push(`CHANGELOG.md: no "## ${version}" entry for the plugin.json version`);
 }
 
@@ -264,6 +277,7 @@ function main() {
     const problems = [];
     checkSkills(problems, tools);
     checkFiles(problems);
+    checkPluginFiles(problems);
     checkRelease(problems);
     checkReferences(problems);
 

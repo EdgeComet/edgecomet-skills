@@ -52,5 +52,5 @@ metadata:
 - Issue counts in `crawl_issues.catalog` overlap. Never add them up into a total.
 - AI bot numbers are fetches, not citations or referrals.
 - A number that moved is not its own cause. Name a cause only when a report shows it, and mark any other explanation as a guess.
-- `ai404Count` in `overview.ai_presence_stats` includes security probes (`/.env`, credential and config paths). Report it as a count, never as broken pages to redirect.
+- `ai404Count` in `overview.ai_presence_stats` includes security probes (scanner requests for secret and config files). Report it as a count, never as broken pages to redirect.
 - The footer counts in `overview.ai_presence_stats` (such as `footerDiscoveryBotServed`) add search engines, AI bots and unclassified bots together. Quote search engine fetches from `log_analyzer.bot_activity`, never from those footers.

@@ -4,8 +4,8 @@
  * Run it after editing the shared file; scripts/check.mjs fails while any copy differs.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { END, groundRulesBlock, SKILLS_DIR, START, skillDirs } from './check.mjs';
+import { join, relative } from 'node:path';
+import { END, groundRulesBlock, ROOT, SKILLS_DIR, START, skillDirs } from './check.mjs';
 
 const block = groundRulesBlock();
 let changed = 0;
@@ -16,7 +16,7 @@ for (const name of skillDirs()) {
     const start = text.indexOf(START);
     const end = text.indexOf(END);
     if (start === -1 || end === -1 || end < start) {
-        console.error(`skills/${name}/SKILL.md: ground-rules markers missing`);
+        console.error(`${relative(ROOT, file)}: ground-rules markers missing`);
         process.exitCode = 1;
         continue;
     }

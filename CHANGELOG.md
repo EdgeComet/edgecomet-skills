@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- The plugin moves to `plugins/edgecomet`, so the Claude directory reads only the plugin's own files. The scripts and checks stay at the repository root. The install commands do not change.
+- `ai-visibility` and `site-report` describe security probes without naming the files they ask for.
+
 ## 1.1.1
 
 - Keyword, SERP and backlink tools state no price: ground rule 8 no longer tells Claude to quote one, and `keyword-opportunities` drops its paid steps wording. Claude still asks before each call.

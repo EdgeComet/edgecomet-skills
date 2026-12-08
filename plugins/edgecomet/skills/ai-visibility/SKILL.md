@@ -54,7 +54,7 @@ metadata:
 
    `count` is fetch events, not pages. `event_type` says how EdgeComet answered: `cache_hit`, `render`, `bypass`, `bypass_cache`, `error`, `rate_limited`, or `precache` (EdgeComet warming its own cache).
 
-   For the pages behind the errors, filter `status_code` `gte` 400 and `probe_category` `eq` `""`. Security probes (`/.env`, credential and config paths) carry a `probe_category`: count them apart and never report them as broken pages.
+   For the pages behind the errors, filter `status_code` `gte` 400 and `probe_category` `eq` `""`. Security probes (scanner requests for secret and config files) carry a `probe_category`: count them apart and never report them as broken pages.
 4. Pages that earn Google clicks but no AI bot fetched in the window: `query` with
 
    ```json
