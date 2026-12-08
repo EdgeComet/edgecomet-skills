@@ -67,7 +67,7 @@ metadata:
         "right":{"node":"source","grain":"gsc_page"}}}}
    ```
 
-   When a crawl exists, the crawl checks `idx-ai-invisible`, `idx-leak-ai-only` and `content-thin-ai-only` list related page sets: read their pages with `query` on the `crawl_issue_page` grain, filtering `issues` with op `has` and the check id.
+   When a crawl exists, the crawl checks `idx-ai-invisible`, `idx-leak-ai-only` and `content-thin-ai-only` list related page sets: read their pages with `query` on the `crawl_issue_page` grain, filtering `issues` with the `has` operator and the check id.
 5. One page in depth: `get_report` with `url` and `page_explorer.fan_out_questions`, `page_explorer.fan_out_stats`.
 6. robots.txt: `read_page` on `https://<domain>/robots.txt` with `format: "html"`, which returns the file as served. robots.txt is plain text, so `format: "markdown"` refuses it. It needs the manager role and asks for approval. Read the rules for each AI user agent (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, CCBot). Without the manager role, skip this step and say so.
 

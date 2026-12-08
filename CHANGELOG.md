@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- `ai-visibility`, `fix-drafts` and `site-audit` name the `has` and `has_any` filters as operators. The plugin scan read the bare word "op" before them as a password manager command.
+
 ## 1.1.2
 
 - The plugin moves to `plugins/edgecomet`, so the Claude directory reads only the plugin's own files. The scripts and checks stay at the repository root. The install commands do not change.

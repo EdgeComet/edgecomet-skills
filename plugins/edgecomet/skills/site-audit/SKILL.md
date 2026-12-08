@@ -54,7 +54,7 @@ metadata:
         "right":{"node":"source","grain":"gsc_page"}}}}
    ```
 
-   A null `sum_clicks` means Search Console has no row for that page, which is not the same as zero clicks. For several checks in one read, filter `issues` with op `has_any` and a list of ids, and add `issues` to `group_by`.
+   A null `sum_clicks` means Search Console has no row for that page, which is not the same as zero clicks. For several checks in one read, filter `issues` with the `has_any` operator and a list of ids, and add `issues` to `group_by`.
 7. `path_tree` with `parent_path: ""`, then drill into the directories that hold the affected pages, so the report can say which sections the problem sits in.
 
 ## Priority
