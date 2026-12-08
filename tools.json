@@ -15,6 +15,7 @@
     "query_alerts",
     "acknowledge_alert",
     "list_releases",
+    "recache_urls",
     "list_edge_seo_rules",
     "preview_edge_seo_changes",
     "save_edge_seo_drafts",
